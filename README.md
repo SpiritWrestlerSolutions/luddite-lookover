@@ -1,6 +1,6 @@
 # Luddite Lookover
 
-A plain-language audit skill for [Claude Code](https://code.claude.com). It scans text for the places a chosen reader will not follow, jargon from the wrong field, confusing copy, vague or misplaced error messages, dead-end flows, and hands back a compiled list of fixes calibrated to that reader.
+A plain-language audit skill for AI coding agents. It scans text for the places a chosen reader will not follow, jargon from the wrong field, confusing copy, vague or misplaced error messages, dead-end flows, and hands back a compiled list of fixes calibrated to that reader.
 
 The name is a joke. The tool is not.
 
@@ -12,40 +12,37 @@ You give it an **audience contract**: who reads this, which vocabulary they alre
 
 ## Requirements
 
-- Claude Code, or any tool that supports the [Agent Skills](https://agentskills.io) open standard.
+- Any AI coding agent that supports the [Agent Skills](https://agentskills.io) open standard. That includes Claude Code, GitHub Copilot (VS Code, CLI, and cloud), Cursor, OpenAI Codex, Gemini CLI, and a growing list of others.
 - Nothing else. This skill is pure instructions: no scripts, no network access, nothing to execute. You can read the whole thing in `SKILL.md` before you decide to trust it.
 
 ## Install
 
-**Personal (available in every project):**
+It is the same folder for every tool, only the destination changes. Drop the `luddite-lookover/` folder (the one containing `SKILL.md`) into your agent's skills directory:
 
-```bash
-mkdir -p ~/.claude/skills/luddite-lookover
-# then copy SKILL.md into that folder, so you have:
-# ~/.claude/skills/luddite-lookover/SKILL.md
-```
+| Agent | Skills directory | Invoke |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` (all projects) or `.claude/skills/` (one repo) | `/luddite-lookover`, or just describe the job |
+| GitHub Copilot (VS Code, CLI, cloud) | `~/.copilot/skills/` or `~/.claude/skills/`; per-repo `.github/skills/`, `.claude/skills/`, or `.agents/skills/` | `/luddite-lookover`, or `/skills` to manage |
+| OpenAI Codex CLI | `.codex/skills/` | by name, or automatically |
+| Gemini CLI | `.gemini/skills/` | by name |
+| Cursor | `.cursor/skills/` | `/luddite-lookover` (invoke manually) |
+| Other Agent Skills adopters | that tool's skills folder | varies |
 
-If `~/.claude/skills/` did not exist before, restart Claude Code once so it starts watching the new folder.
+If your tool is not listed, it likely still works, since this follows the [Agent Skills](https://agentskills.io) open standard. Confirm the exact folder in your tool's own docs.
 
-**Project (shared with one repo):**
+After copying, restart the agent if its skills folder did not exist before, then ask "what skills are available?" (or run `/skills`) to confirm it loaded.
 
-Copy the `luddite-lookover/` folder into the repo's `.claude/skills/` directory and commit it. Everyone who works in that repo gets the skill.
-
-**From the packaged file:**
+**From the packaged file:** a `.skill` file is a zip. Unzip it into any of the directories above, for example:
 
 ```bash
 unzip luddite-lookover.skill -d ~/.claude/skills/
 ```
 
-A `.skill` file is a zip, so this drops the `luddite-lookover/` folder into your skills directory.
-
-To confirm it loaded, ask Claude Code "what skills are available?", or type `/` to see it in the menu.
-
 ## Use
 
 Two ways:
 
-- **Just describe the job.** "Check this file for jargon and unclear error messages a non-technical user wouldn't follow." If the description matches, Claude reaches for the skill on its own.
+- **Just describe the job.** "Check this file for jargon and unclear error messages a non-technical user wouldn't follow." If the description matches, the agent reaches for the skill on its own.
 - **Call it directly:** `/luddite-lookover`
 
 Either way, the first thing it does is establish the audience contract. Have an answer ready for who the reader is, or let it infer one from the text and correct it.
